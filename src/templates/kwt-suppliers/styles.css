@@ -290,13 +290,13 @@ body {
 }
 
 .quotation-payable-box {
-  margin-top: 24px;
+  margin: 24px 0 40px;
   text-align: center;
   font-size: 13px;
 }
 
 .quotation-payable-box p {
-  margin: 2px 0;
+  margin: 6px 0;
 }
 
 .quotation-notes,
