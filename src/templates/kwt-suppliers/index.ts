@@ -116,6 +116,17 @@ if (hb) {
     return `\u2066${local}\u2069`;
   });
 
+  // or/and: plain boolean helpers for {{#if (or a b)}} / {{#if (and a b)}} —
+  // Handlebars' built-in #if only tests a single value.
+  hb.registerHelper("or", (...args: any[]) => {
+    const values = args.slice(0, -1);
+    return values.some(Boolean);
+  });
+  hb.registerHelper("and", (...args: any[]) => {
+    const values = args.slice(0, -1);
+    return values.every(Boolean);
+  });
+
   // formatPlainAmount: line item columns in this design carry no currency code —
   // only the grand total does. Precision is pinned to 3 regardless of what the
   // payload reports, because the design is built around KWD's 3-decimal subunit.

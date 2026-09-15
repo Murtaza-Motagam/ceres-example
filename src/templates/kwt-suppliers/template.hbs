@@ -119,6 +119,30 @@
       </tbody>
     </table>
 
+    <div class="quotation-signature-row">
+      <div class="signature-block">
+        <span class="signature-label">Salesman Sign</span>
+      </div>
+      <div class="signature-block">
+        <span class="signature-label">Receiver's Sign</span>
+      </div>
+    </div>
+
+    {{#if (or customLabels.contact contact.phone contact.email)}}
+      <div class="quotation-payable-box">
+        {{#if customLabels.contact}}
+          <p>Make all checks payable to {{customLabels.contact}}</p>
+        {{/if}}
+        {{#if (or contact.phone contact.email)}}
+          <p>
+            {{~#if contact.phone}}Mobile: {{formatLocalPhoneNumber contact.phone}}{{/if~}}
+            {{~#if (and contact.phone contact.email)}}, {{/if~}}
+            {{~#if contact.email}}E-mail: {{contact.email}}{{/if~}}
+          </p>
+        {{/if}}
+      </div>
+    {{/if}}
+
     {{#if notes}}
       <div class="quotation-notes">
         <h3>{{#if customLabels.notes}}{{customLabels.notes}}{{else}}Notes{{/if}}</h3>
